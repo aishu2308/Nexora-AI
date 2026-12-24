@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b18">
+  <meta name="description" content="Nexora AI — your personalised student assistant.">
+  <title>Nexora AI</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Nexora AI home">
+        <span class="brand-mark">N</span>
+        <span>NEXORA<span class="brand-light"> AI</span></span>
+      </a>
+
+      <button class="new-chat" id="newChat">＋ <span>New conversation</span></button>
+
+      <p class="nav-label">WORKSPACE</p>
+      <button class="nav-item active" data-view="assistant"><span>✧</span> AI Assistant</button>
+      <button class="nav-item" data-view="planner"><span>▦</span> Study planner</button>
+      <button class="nav-item" data-view="progress"><span>◈</span> My progress</button>
+
+      <p class="nav-label">PERSONAL</p>
+      <button class="nav-item" data-view="profile"><span>◎</span> My AI profile</button>
+
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span class="status-dot"></span><span>Private prototype<br><small>Your data stays on this device/server.</small></span></div>
+        <div class="user-mini"><div class="avatar" id="miniAvatar">S</div><div><strong id="miniName">Student</strong><small>Personal workspace</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="pageName">AI Assistant</strong></div>
+        <div class="top-actions"><span class="online-pill"><i></i> SYSTEM READY</span><button class="icon-button" id="profileShortcut" title="My profile">⚙</button></div>
+      </header>
+
+      <section class="view active" id="assistantView">
+        <div class="welcome">
+          <div class="eyebrow"><span class="sparkle">✦</span> YOUR PERSONAL INTELLIGENCE SPACE</div>
+          <h1 id="welcomeTitle">Think clearer.<br><span>Learn smarter.</span></h1>
+          <p class="subheading">A personal AI space that adapts to the way you learn, think and grow.</p>
+        </div>
+
+        <div class="assistant-card">
+          <div class="assistant-card-head">
+            <div class="ai-orb"><span>✦</span></div>
+            <div><strong>Nexora Assistant</strong><small><span class="status-dot"></span> Ready to help</small></div>
+            <span class="model-tag">PERSONAL AI</span>
+          </div>
+          <div class="chat-log" id="chatLog" aria-live="polite">
+            <div class="message assistant-message">
+              <div class="message-avatar">✦</div>
+              <div class="message-content"><strong>Nexora</strong><p>Hi! I'm your personal AI assistant. Ask me to explain a topic, organise your study time or help you work through an idea.</p></div>
+            </div>
+          </div>
+          <div class="suggestions" id="suggestions">
+            <button class="suggestion">Explain a difficult topic</button>
+            <button class="suggestion">Help me plan my study day</button>
+            <button class="suggestion">Quiz me on a subject</button>
+          </div>
+          <form class="composer" id="chatForm">
+            <textarea id="messageInput" rows="1" maxlength="2000" placeholder="Message Nexora AI..." aria-label="Message Nexora AI"></textarea>
+            <button class="send-button" id="sendButton" type="submit" aria-label="Send message">↑</button>
+          </form>
+          <div class="composer-foot"><span>AI can make mistakes. Check important information.</span><span>ENTER TO SEND · SHIFT + ENTER FOR NEW LINE</span></div>
+        </div>
+      </section>
+
+      <section class="view" id="plannerView">
+        <div class="section-heading"><div class="eyebrow">YOUR ROUTINE</div><h1>Study <span>planner</span></h1><p>Turn your goals into manageable steps.</p></div>
+        <div class="panel">
+          <h2>Today's focus</h2>
+          <p class="muted">Add a task you want to complete. This simple planner is stored in this browser session.</p>
+          <form id="taskForm" class="task-form"><input id="taskInput" maxlength="120" placeholder="e.g. Revise the chapter on electricity"><button class="primary-button">Add task</button></form>
+          <ul id="taskList" class="task-list"><li class="empty-state">Your study tasks will appear here.</li></ul>
+        </div>
+      </section>
+
+      <section class="view" id="progressView">
+        <div class="section-heading"><div class="eyebrow">YOUR JOURNEY</div><h1>My <span>progress</span></h1><p>Small steps add up. Track what you complete.</p></div>
+        <div class="stats-grid">
+          <div class="stat-card"><small>Tasks completed</small><strong id="completedCount">0</strong><span>Keep building your streak</span></div>
+          <div class="stat-card"><small>Tasks remaining</small><strong id="remainingCount">0</strong><span>One step at a time</span></div>
+          <div class="stat-card"><small>Saved conversations</small><strong id="chatCount">0</strong><span>Your recent learning chats</span></div>
+        </div>
+        <div class="panel"><h2>Your progress note</h2><p class="muted">Nexora is a learning companion, not a measure of your worth. Use progress to understand what helps you learn.</p></div>
+      </section>
+
+      <section class="view" id="profileView">
+        <div class="section-heading"><div class="eyebrow">MAKE IT YOURS</div><h1>My AI <span>profile</span></h1><p>Choose what Nexora should use to personalise its explanations.</p></div>
+        <form id="profileForm" class="panel profile-form">
+          <label>Display name<input id="displayName" maxlength="40" placeholder="What should Nexora call you?"></label>
+          <label>Preferred language<select id="language"><option>English</option><option>Tamil</option><option>Hindi</option></select></label>
+          <label>Explanation style<select id="learningStyle"><option>Step-by-step</option><option>Short and simple</option><option>Detailed explanations</option><option>Examples first</option></select></label>
+          <label>Learning goals<textarea id="goals" maxlength="160" rows="3" placeholder="For example: understand science and improve my coding skills"></textarea></label>
+          <button class="primary-button" type="submit">Save my preferences</button>
+          <p class="form-status" id="profileStatus" role="status"></p>
+        </form>
+        <div class="panel danger-panel"><h2>Conversation data</h2><p class="muted">Clear the saved conversation history on this prototype.</p><button class="secondary-button" id="clearHistory">Clear chat history</button></div>
+      </section>
+
+      <footer class="footer">NEXORA AI <span>•</span> A STUDENT-FIRST PERSONAL AI</footer>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
